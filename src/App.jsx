@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { lazy, Suspense, useEffect } from 'react';
 /// Components
 import Index from './jsx/index';
