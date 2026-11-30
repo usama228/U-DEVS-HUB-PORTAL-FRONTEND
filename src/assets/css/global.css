@@ -1,0 +1,454 @@
+/*
+ * UDevs Global Styles
+ * ------------------------------------------------------------
+ * Central design system for the UDevs portal.
+ * Based on the supplied UDevs palette, typography and UI reference.
+ *
+ * Usage:
+ *   1. Save this file as src/styles/global.css
+ *   2. Import it once in src/main.jsx (or src/main.tsx):
+ *        import "./styles/global.css";
+ */
+
+/* Poppins is the typeface specified by the UDevs brand guidelines. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* Brand palette */
+  --ud-navy: #20275d;       /* Main text, headings and structural elements */
+  --ud-indigo: #272966;     /* Dark brand tone and gradient start */
+  --ud-ocean: #27658c;      /* Primary actions, links and active controls */
+  --ud-cyan: #21a9bf;       /* Small accents and gradient end */
+  --ud-aqua: #6fd3e3;       /* Soft highlights and decorative glow */
+  --ud-ice: #eaf6fa;        /* Tinted surfaces, chips and table headers */
+
+  /* Status colors */
+  --ud-success: #1fa67a;
+  --ud-warning: #f2a93b;
+  --ud-error: #e5566d;
+
+  /* Neutral surfaces and readable text */
+  --ud-background: #f5f9fc;
+  --ud-surface: #ffffff;
+  --ud-text: #20275d;
+  --ud-text-muted: #5b6489;
+  --ud-border: #d7e4ee;
+
+  /* Brand gradient: reserve for a key visual moment on each screen. */
+  --ud-brand-gradient: linear-gradient(
+    135deg,
+    var(--ud-indigo) 0%,
+    var(--ud-ocean) 58%,
+    var(--ud-cyan) 100%
+  );
+
+  /* Typography scale */
+  --font-family-base: "Poppins", sans-serif;
+  --font-size-display: 40px;
+  --line-height-display: 1.1;
+  --font-size-heading: 28px;
+  --line-height-heading: 1.22;
+  --font-size-subheading: 15px;
+  --line-height-subheading: 1.47;
+  --font-size-body: 13px;
+  --line-height-body: 1.54;
+  --font-size-caption: 11px;
+  --line-height-caption: 1.45;
+
+  /* Consistent corner radii */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 16px;
+
+  /* Shared elevation */
+  --shadow-card: 0 2px 10px rgb(32 39 93 / 5%);
+  --shadow-focus: 0 0 0 3px rgb(33 169 191 / 18%);
+}
+
+/* Predictable sizing and consistent browser rendering. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--ud-background);
+  color: var(--ud-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  line-height: var(--line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls inherit the brand typeface instead of browser defaults. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--ud-ocean);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ud-cyan);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.6em;
+  color: var(--ud-navy);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--font-size-heading);
+  line-height: var(--line-height-heading);
+}
+
+h3,
+h4 {
+  font-size: 18px;
+}
+
+p {
+  margin: 0 0 1em;
+  color: var(--ud-text-muted);
+}
+
+small,
+.caption {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+/* Reusable page containers and surfaces. */
+.ud-page {
+  width: min(100% - 32px, 1440px);
+  margin-inline: auto;
+  padding-block: 24px;
+}
+
+.ud-panel {
+  padding: 20px;
+  border: 1px solid var(--ud-border);
+  border-radius: var(--radius-panel);
+  background: var(--ud-surface);
+}
+
+.ud-card {
+  padding: 18px;
+  border: 1px solid var(--ud-border);
+  border-radius: var(--radius-card);
+  background: var(--ud-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.ud-card--accent {
+  border-top: 4px solid var(--ud-ocean);
+}
+
+/* Buttons: ocean is the default action color; gradient is for key actions. */
+.ud-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--ud-ocean);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, transform 160ms ease;
+}
+
+.ud-button:hover {
+  background: var(--ud-indigo);
+  color: #fff;
+}
+
+.ud-button:active {
+  transform: translateY(1px);
+}
+
+.ud-button:focus-visible,
+.ud-input:focus-visible,
+.ud-select:focus-visible,
+.ud-textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.ud-button--primary {
+  background: var(--ud-brand-gradient);
+}
+
+.ud-button--secondary {
+  border-color: var(--ud-ocean);
+  background: var(--ud-ocean);
+}
+
+.ud-button--outline {
+  border-color: var(--ud-ocean);
+  background: transparent;
+  color: var(--ud-ocean);
+}
+
+.ud-button--outline:hover {
+  background: var(--ud-ice);
+  color: var(--ud-indigo);
+}
+
+.ud-button--whatsapp {
+  /* WhatsApp green is intentionally restricted to price-inquiry actions. */
+  background: var(--ud-success);
+  color: #fff;
+}
+
+.ud-button--whatsapp:hover {
+  background: #168a65;
+  color: #fff;
+}
+
+/* Small status labels for approval, attendance and workflow states. */
+.ud-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ud-ice);
+  color: var(--ud-ocean);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ud-chip--success {
+  background: #def4ec;
+  color: #168663;
+}
+
+.ud-chip--warning {
+  background: #fff1d8;
+  color: #a96a00;
+}
+
+.ud-chip--error {
+  background: #fde3e8;
+  color: #c83f59;
+}
+
+.ud-chip--info {
+  background: #e8f5fa;
+  color: var(--ud-ocean);
+}
+
+/* Inputs use clear labels, a quiet border and readable placeholder text. */
+.ud-field {
+  display: grid;
+  gap: 6px;
+}
+
+.ud-label {
+  color: var(--ud-ocean);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ud-input,
+.ud-select,
+.ud-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--ud-border);
+  border-radius: var(--radius-control);
+  background: var(--ud-surface);
+  color: var(--ud-text);
+  font-size: 13px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ud-input::placeholder,
+.ud-textarea::placeholder {
+  color: var(--ud-text-muted);
+  opacity: 1;
+}
+
+.ud-input:focus,
+.ud-select:focus,
+.ud-textarea:focus {
+  border-color: var(--ud-cyan);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.ud-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Statistic cards keep the number visually stronger than its label. */
+.ud-stat {
+  padding: 18px;
+  border: 1px solid var(--ud-border);
+  border-radius: var(--radius-card);
+  background: var(--ud-surface);
+}
+
+.ud-stat__value {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ud-ocean);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ud-stat__label {
+  color: var(--ud-text-muted);
+  font-size: 12px;
+}
+
+/* Upload placeholders match the light dashed boxes in the UI reference. */
+.ud-upload {
+  display: grid;
+  min-height: 72px;
+  place-items: center;
+  padding: 14px;
+  border: 1px dashed var(--ud-cyan);
+  border-radius: var(--radius-control);
+  background: var(--ud-ice);
+  color: var(--ud-ocean);
+  text-align: center;
+}
+
+/* Attendance tabs and other compact segmented controls. */
+.ud-segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--ud-border);
+  border-radius: var(--radius-control);
+  background: var(--ud-surface);
+}
+
+.ud-segmented__item {
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ud-text-muted);
+  font-size: 12px;
+}
+
+.ud-segmented__item[aria-pressed="true"],
+.ud-segmented__item.is-active {
+  background: var(--ud-success);
+  color: #fff;
+}
+
+/* Decorative brand surface: use sparingly, e.g. a hero or featured panel. */
+.ud-gradient-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 128px;
+  padding: 22px;
+  border-radius: var(--radius-panel);
+  background: var(--ud-brand-gradient);
+  color: #fff;
+}
+
+.ud-gradient-panel::after {
+  position: absolute;
+  top: -42px;
+  right: -18px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: rgb(111 211 227 / 25%);
+  content: "";
+  pointer-events: none;
+}
+
+.ud-gradient-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep layouts usable on smaller screens. */
+@media (max-width: 640px) {
+  :root {
+    --font-size-display: 32px;
+    --font-size-heading: 24px;
+  }
+
+  .ud-page {
+    width: min(100% - 24px, 1440px);
+    padding-block: 16px;
+  }
+
+  .ud-panel,
+  .ud-card {
+    padding: 16px;
+  }
+
+  .ud-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
