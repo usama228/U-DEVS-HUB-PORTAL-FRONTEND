@@ -1,0 +1,20 @@
+.ud-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr);
+  gap: 22px;
+}
+.ud-showcase-row { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.ud-showcase-row--chips { gap: 10px; }
+.ud-showcase-heading { margin-top: 16px; }
+.ud-showcase-fields { display: grid; gap: 13px; }
+.ud-showcase-uploads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 13px; }
+.ud-showcase-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.ud-showcase-course { margin-top: 14px; }
+.ud-showcase-graphics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 850px) {
+  .ud-showcase-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ud-showcase-uploads, .ud-showcase-graphics { grid-template-columns: 1fr; }
+  .ud-showcase-row { gap: 10px; }
+}
