@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import PropTypes from 'prop-types';
 /// Components
 import Index from './jsx/index';
 import { connect, useDispatch } from 'react-redux';
@@ -6,16 +7,16 @@ import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router
 // action
 import {
     checkAutoLogin,
-    // isLogin 
+    isLogin,
 } from './services/AuthService';
 import { isAuthenticated } from './store/selectors/AuthSelectors';
 /// Style
 import './assets/vendor/swiper/css/swiper-bundle.min.css';
-import "./assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css";
 import "./assets/css/style.css";
 
 
 const SignUp = lazy(() => import('./jsx/pages/Registration'));
+const LandingPage = lazy(() => import('./jsx/pages/LandingPage'));
 const Login = lazy(() => {
     return new Promise(resolve => {
         setTimeout(() => resolve(import('./jsx/pages/Login')), 500);
@@ -43,11 +44,14 @@ function App(props) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     useEffect(() => {
-        checkAutoLogin(dispatch, navigate);
-    }, []);
+        if (isLogin()) {
+            checkAutoLogin(dispatch, navigate);
+        }
+    }, [dispatch, navigate]);
 
     let routeblog = (
         <Routes>
+            <Route path='/' element={<LandingPage />} />
             <Route path='/login' element={<Login />} />
             <Route path='/page-register' element={<SignUp />} />
         </Routes>
@@ -88,6 +92,10 @@ function App(props) {
             </div>
         );
     }
+};
+
+App.propTypes = {
+    isAuthenticated: PropTypes.bool.isRequired,
 };
 
 const mapStateToProps = (state) => {

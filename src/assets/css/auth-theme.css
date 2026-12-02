@@ -1,0 +1,117 @@
+:root {
+  --ud-navy: #20275d;
+  --ud-indigo: #272966;
+  --ud-ocean: #27658c;
+  --ud-cyan: #21a9bf;
+  --ud-aqua: #6fd3e3;
+  --ud-ice: #eaf6fa;
+  --ud-text-muted: #68718e;
+  --ud-border: #dfe5e8;
+  --ud-brand-gradient: linear-gradient(120deg, #292967 0%, #27658c 58%, #21a9bf 100%);
+  --shadow-focus: 0 0 0 3px rgb(33 169 191 / 18%);
+}
+
+.auth-feedback {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border: 1px solid;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.auth-feedback--error {
+  border-color: #e8a4ad;
+  color: #a82d41;
+  background: #fff0f2;
+}
+
+.auth-feedback--success {
+  border-color: #a6d9c0;
+  color: #18764d;
+  background: #effaf4;
+}
+
+.ud-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.ud-button:hover {
+  color: #fff;
+}
+
+.ud-button:active {
+  transform: translateY(1px);
+}
+
+.ud-button--primary {
+  background: var(--ud-brand-gradient);
+}
+
+.ud-button--primary:hover {
+  filter: brightness(0.94);
+}
+
+.ud-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ud-field {
+  display: grid;
+  gap: 3px;
+}
+
+.ud-label {
+  color: var(--ud-cyan);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ud-field__control {
+  display: flex;
+  align-items: center;
+  min-height: 63px;
+  padding: 9px 14px;
+  border: 1px solid var(--ud-border);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.ud-field__control:focus-within {
+  border-color: var(--ud-cyan);
+  box-shadow: var(--shadow-focus);
+}
+
+.ud-input {
+  width: 100%;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ud-text-muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ud-input::placeholder {
+  color: var(--ud-text-muted);
+  opacity: 1;
+}
