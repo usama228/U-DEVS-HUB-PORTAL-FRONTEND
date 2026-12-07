@@ -133,6 +133,12 @@
   text-underline-offset: 2px;
 }
 
+.signup-notice {
+  border-color: #eed28f;
+  color: #805b09;
+  background: #fff9e9;
+}
+
 /* Role Selection */
 
 .signup-roles {
@@ -184,6 +190,37 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 13px;
+}
+
+.signup-upload {
+  position: relative;
+  display: grid;
+  min-height: 53px;
+  place-items: center;
+  padding: 12px;
+  border: 1px dashed var(--ud-cyan);
+  border-radius: 12px;
+  background: var(--ud-ice);
+  color: var(--ud-ocean);
+  text-align: center;
+  cursor: pointer;
+}
+
+.signup-upload:hover {
+  background: #def1f6;
+}
+
+.signup-upload:focus-within {
+  outline: 3px solid rgb(111 211 227 / 35%);
+}
+
+.signup-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 /* Submit Button */

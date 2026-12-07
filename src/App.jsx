@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 /// Components
 import Index from './jsx/index';
 import { connect, useDispatch } from 'react-redux';
-import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 // action
 import {
     checkAutoLogin,
@@ -43,10 +43,13 @@ function withRouter(Component) {
 function App(props) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
+    const location = useLocation();
+    const [authInitialized, setAuthInitialized] = useState(() => !isLogin());
     useEffect(() => {
         if (isLogin()) {
             checkAutoLogin(dispatch, navigate);
         }
+        setAuthInitialized(true);
     }, [dispatch, navigate]);
 
     let routeblog = (
@@ -54,8 +57,21 @@ function App(props) {
             <Route path='/' element={<LandingPage />} />
             <Route path='/login' element={<Login />} />
             <Route path='/page-register' element={<SignUp />} />
+            <Route path='*' element={<Navigate to='/login' replace state={{ from: location }} />} />
         </Routes>
     );
+    if (!authInitialized) {
+        return (
+            <div id="preloader">
+                <div className="sk-three-bounce">
+                    <div className="sk-child sk-bounce1"></div>
+                    <div className="sk-child sk-bounce2"></div>
+                    <div className="sk-child sk-bounce3"></div>
+                </div>
+            </div>
+        );
+    }
+
     if (props.isAuthenticated) {
         return (
             <>
