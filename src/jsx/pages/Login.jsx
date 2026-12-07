@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { connect, useDispatch } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { loadingToggleAction, loginAction } from '../../store/actions/AuthActions';
 import Button from '../components/Auth/Button';
 import FormField from '../components/Auth/FormField';
@@ -14,11 +14,12 @@ function Login(props) {
 	const [password, setPassword] = useState('');
 	const dispatch = useDispatch();
 	const navigate = useNavigate();
+	const location = useLocation();
 
 	function onLogin(event) {
 		event.preventDefault();
 		dispatch(loadingToggleAction(true));
-		dispatch(loginAction(email, password, navigate));
+		dispatch(loginAction(email, password, navigate, location.state?.from?.pathname));
 	}
 
 	return (

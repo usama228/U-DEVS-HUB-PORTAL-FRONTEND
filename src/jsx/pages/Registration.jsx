@@ -10,9 +10,19 @@ import '../../assets/css/auth-theme.css';
 import '../../assets/css/signup.css';
 
 function Register(props) {
-  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [selectedRole, setSelectedRole] = useState('Student');
+  const [formData, setFormData] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    guardianPhone: '',
+    linkedin: '',
+    cnic: '',
+    password: '',
+  });
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const roles = ['Student', 'Instructor', 'HR', 'Admin'];
 
   function onSignUp(event) {
     event.preventDefault();
@@ -32,7 +42,7 @@ function Register(props) {
           <span className="signup-badge">Auth · Sign up</span>
           <h1 className="signup-title">Sign up</h1>
           <p className="signup-description">
-            Create your UDevs Hub account with your email and password.
+            Create your UDevs Hub account and share your profile details.
           </p>
         </div>
         <img src={logo} alt="UDevs" className="signup-logo" />
@@ -59,7 +69,33 @@ function Register(props) {
             </div>
           )}
           <form onSubmit={onSignUp}>
+            <div className="auth-feedback signup-notice" role="note">
+              Only email and password are currently saved to Firebase. Profile
+              details, selected role, and documents are not saved yet.
+            </div>
+            <div className="signup-roles" aria-label="Select your role">
+              {roles.map((role) => (
+                <button
+                  key={role}
+                  type="button"
+                  className={`signup-role ${selectedRole === role ? 'active' : ''}`}
+                  onClick={() => setSelectedRole(role)}
+                  aria-pressed={selectedRole === role}
+                >
+                  {role}
+                </button>
+              ))}
+            </div>
             <div className="signup-fields">
+              <FormField
+                label="Full name"
+                name="fullName"
+                type="text"
+                placeholder="Your full name"
+                value={formData.fullName}
+                onChange={handleChange}
+                autoComplete="name"
+              />
               <FormField
                 label="Email"
                 name="email"
@@ -71,15 +107,65 @@ function Register(props) {
                 required
               />
               <FormField
-                label="Password"
-                name="password"
-                type="password"
-                placeholder="Create a password"
-                value={formData.password}
+                label="Phone number"
+                name="phone"
+                type="tel"
+                placeholder="Your phone number"
+                value={formData.phone}
                 onChange={handleChange}
-                autoComplete="new-password"
-                required
+                autoComplete="tel"
               />
+              <FormField
+                label="Guardian phone number"
+                name="guardianPhone"
+                type="tel"
+                placeholder="Guardian phone number"
+                value={formData.guardianPhone}
+                onChange={handleChange}
+              />
+              <FormField
+                label="LinkedIn profile"
+                name="linkedin"
+                type="url"
+                placeholder="https://linkedin.com/in/yourname"
+                value={formData.linkedin}
+                onChange={handleChange}
+                autoComplete="url"
+              />
+              <FormField
+                label="CNIC number"
+                name="cnic"
+                type="text"
+                placeholder="35202-0000000-0"
+                value={formData.cnic}
+                onChange={handleChange}
+              />
+              <div className="signup-password">
+                <FormField
+                  label="Password"
+                  name="password"
+                  type="password"
+                  placeholder="Create a password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  autoComplete="new-password"
+                  required
+                />
+              </div>
+            </div>
+            <div className="signup-uploads">
+              <label className="signup-upload">
+                <span>Upload your photo</span>
+                <input type="file" accept="image/*" aria-label="Upload your photo" />
+              </label>
+              <label className="signup-upload">
+                <span>CNIC front</span>
+                <input type="file" accept="image/*" aria-label="Upload CNIC front" />
+              </label>
+              <label className="signup-upload">
+                <span>CNIC back</span>
+                <input type="file" accept="image/*" aria-label="Upload CNIC back" />
+              </label>
             </div>
             <div className="signup-submit">
               <Button type="submit" disabled={props.showLoading}>
