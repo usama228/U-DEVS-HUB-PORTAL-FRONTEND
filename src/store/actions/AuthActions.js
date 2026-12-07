@@ -46,7 +46,7 @@ export function Logout(navigate) {
     };
 }
 
-export function loginAction(email, password, navigate) {
+export function loginAction(email, password, navigate, redirectTo = '/dashboard') {
     return (dispatch) => {
          login(email, password)
             .then((response) => { 
@@ -57,7 +57,7 @@ export function loginAction(email, password, navigate) {
                     navigate,
                 );
                dispatch(loginConfirmedAction(response.data));			              
-				navigate('/dashboard');                
+				navigate(redirectTo);
             })
             .catch((error) => {				
                 const errorMessage = formatError(error.response.data);

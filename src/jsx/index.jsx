@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { Routes, Route, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -14,7 +14,6 @@ import Footer from "./layouts/Footer";
 import ScrollToTop from "./layouts/ScrollToTop";
 import WalletBar from './layouts/WalletBar';
 /// Dashboard
-import Home from "./components/Dashboard/Home";
 import Finance from "./components/Dashboard/Finance";
 import DashboardDark from "./components/Dashboard/DashboardDark";
 
@@ -27,6 +26,9 @@ import AddNewStudent from "./components/Student/AddNewStudent";
 import Teachers from './components/Teacher/Teachers';
 import TeachersDetail from './components/Teacher/TeachersDetail';
 import AddNewTeacher from './components/Teacher/AddNewTeacher';
+import AdminDashboard from './components/Administration/AdminDashboard';
+import Enrollments from './components/Administration/Enrollments';
+import Attendance from './components/Administration/Attendance';
 //Food
 import Food from './components/Food/Food';
 import FoodDetails from './components/Food/FoodDetails';
@@ -196,9 +198,11 @@ const Markup = () => {
         <Route path='/page-error-500' element={<Error500 />} />
         <Route path='/page-error-503' element={<Error503 />} />
         <Route path='/page-lock-screen' element={<LockScreen />} />
+        <Route path='/' element={<AdminDashboard />} />
+        <Route path='/dashboard' element={<AdminDashboard />} />
+        <Route path='/enrollments' element={<Enrollments />} />
+        <Route path='/attendance' element={<Attendance />} />
         <Route element={<Layout1 />}>
-          <Route path='/' exact element={<Home />} />
-          <Route path='/dashboard' exact element={<Home />} />
           <Route path='/dashboard-dark' exact element={<DashboardDark />} />         
         </Route>
         <Route element={<Layout2 />}>

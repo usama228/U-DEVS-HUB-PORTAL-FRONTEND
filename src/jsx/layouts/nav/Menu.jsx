@@ -60,6 +60,16 @@ export const MenuList = [
         ],
     },
     {
+        title: 'Enrollments',
+        iconStyle: <i className="material-symbols-outlined">assignment</i>,
+        to: 'enrollments',
+    },
+    {
+        title: 'Attendance',
+        iconStyle: <i className="material-symbols-outlined">event_available</i>,
+        to: 'attendance',
+    },
+    {
         title:'Food',
         classsChange: 'mm-collapse',		
         iconStyle: <i className="material-symbols-outlined">restaurant_menu</i>,
